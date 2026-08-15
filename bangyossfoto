@@ -1,0 +1,2373 @@
+import os
+
+# Create project directory
+project_dir = "bang_yoss_photography"
+os.makedirs(os.path.join(project_dir, "images"), exist_ok=True)
+
+html_content = """<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BANG YOSS Photography | Jasa Fotografer Profesional Karanganyar & Jawa Tengah</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="BANG YOSS Photography - Jasa fotografer profesional di Karanganyar & Jawa Tengah. Spesialis foto Wedding, Prewedding, Wisuda, Family, Event, Produk, dan Personal Branding.">
+    <meta name="keywords" content="jasa fotografi Karanganyar, fotografer Karanganyar, jasa foto wedding Karanganyar, fotografer profesional Jawa Tengah, jasa foto prewedding Karanganyar, photo studio Karanganyar">
+    <meta name="author" content="BANG YOSS Photography">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.bangyoss-photography.com/">
+    <meta property="og:title" content="BANG YOSS Photography | Mengabadikan Momen, Menceritakan Cerita">
+    <meta property="og:description" content="Dokumentasi fotografi profesional dengan sentuhan visual cinematic, elegan, dan premium di Karanganyar & Jawa Tengah.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1200&q=80">
+
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "BANG YOSS Photography",
+      "image": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1200&q=80",
+      "@id": "https://www.bangyoss-photography.com",
+      "url": "https://www.bangyoss-photography.com",
+      "telephone": "+6281234567890",
+      "priceRange": "Rp750.000 - Rp3.000.000",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Jl. Lawu No. 123",
+        "addressLocality": "Karanganyar",
+        "addressRegion": "Jawa Tengah",
+        "postalCode": "57712",
+        "addressCountry": "ID"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -7.5975,
+        "longitude": 110.9525
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
+        ],
+        "opens": "08:00",
+        "closes": "21:00"
+      },
+      "sameAs": [
+        "https://instagram.com/bangyoss_photography",
+        "https://facebook.com/bangyoss.photography",
+        "https://tiktok.com/@bangyoss.photo"
+      ]
+    }
+    </script>
+
+    <style>
+        /* ==========================================================================
+           1. CSS VARIABLES & RESET
+           ========================================================================== */
+        :root {
+            --bg-primary: #0a0a0b;
+            --bg-secondary: #121214;
+            --bg-card: #18181c;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-gold: #c5a059;
+            --accent-gold-hover: #dfb76c;
+            --accent-gold-light: rgba(197, 160, 89, 0.15);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --font-heading: 'Cormorant Garamond', serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --transition-normal: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            --radius: 8px;
+            --container-max: 1240px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition-normal);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+            font-size: inherit;
+            outline: none;
+        }
+
+        /* Preloader */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        #preloader.loaded {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-brand {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            letter-spacing: 4px;
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .loader-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(197, 160, 89, 0.2);
+            border-top-color: var(--accent-gold);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Reusable Components */
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 60px auto;
+        }
+
+        .sub-tag {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent-gold);
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 2.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .section-desc {
+            color: var(--text-secondary);
+            margin-top: 15px;
+            font-size: 1.05rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 32px;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-gold);
+            color: #0a0a0b;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-gold-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(197, 160, 89, 0.25);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border-color: rgba(255, 255, 255, 0.3);
+            color: var(--text-primary);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+            transform: translateY(-2px);
+            background: rgba(197, 160, 89, 0.05);
+        }
+
+        /* Scroll Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition-slow);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           2. HEADER & NAVIGATION
+           ========================================================================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 24px 0;
+            transition: var(--transition-normal);
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            padding: 16px 0;
+            background: rgba(10, 10, 11, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-link {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent-gold);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gold);
+            transition: var(--transition-normal);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+        }
+
+        /* ==========================================================================
+           3. HERO SECTION
+           ========================================================================== */
+        .hero {
+            height: 100vh;
+            min-height: 650px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            transform: scale(1.05);
+            transition: transform 10s ease;
+            z-index: 1;
+        }
+
+        .hero:hover .hero-bg {
+            transform: scale(1.1);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(10,10,11,0.6) 0%, rgba(10,10,11,0.85) 80%, var(--bg-primary) 100%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 850px;
+            padding: 0 20px;
+        }
+
+        .hero-tag {
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: 4.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .hero-desc {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 650px;
+            margin: 0 auto 36px auto;
+            font-weight: 300;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ==========================================================================
+           4. ABOUT SECTION
+           ========================================================================== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-img-wrapper {
+            position: relative;
+        }
+
+        .about-img {
+            border-radius: var(--radius);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            width: 100%;
+            object-fit: cover;
+            aspect-ratio: 4/5;
+            filter: grayscale(20%);
+            transition: var(--transition-normal);
+        }
+
+        .about-img-wrapper:hover .about-img {
+            filter: grayscale(0%);
+        }
+
+        .about-experience-badge {
+            position: absolute;
+            bottom: -25px;
+            right: -25px;
+            background: var(--bg-card);
+            border: 1px solid var(--accent-gold);
+            padding: 24px 30px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .badge-num {
+            font-family: var(--font-heading);
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            line-height: 1;
+        }
+
+        .badge-text {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding-top: 25px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .stat-item h3 {
+            font-family: var(--font-heading);
+            font-size: 2.4rem;
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .stat-item p {
+            font-size: 0.85rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        /* ==========================================================================
+           5. SERVICES SECTION
+           ========================================================================== */
+        .services {
+            background-color: var(--bg-secondary);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+        }
+
+        .service-card {
+            background-color: var(--bg-card);
+            padding: 36px 28px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            transition: var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 0;
+            background-color: var(--accent-gold);
+            transition: var(--transition-normal);
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(197, 160, 89, 0.3);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .service-card:hover::before {
+            height: 100%;
+        }
+
+        .service-icon {
+            font-size: 2rem;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+            width: 54px;
+            height: 54px;
+            background: var(--accent-gold-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .service-title {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .service-desc {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+           6. PORTFOLIO SECTION
+           ========================================================================== */
+        .portfolio-filter {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition-normal);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--accent-gold);
+            color: #0a0a0b;
+            border-color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(10,10,11,0) 20%, rgba(10,10,11,0.9) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 24px;
+            opacity: 0;
+            transition: var(--transition-normal);
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-cat {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        .portfolio-title {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            color: var(--text-primary);
+            margin-top: 4px;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 11, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-normal);
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 75vh;
+            object-fit: contain;
+            border-radius: 4px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+        }
+
+        .lightbox-caption {
+            margin-top: 15px;
+            text-align: center;
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .lightbox-close, .lightbox-prev, .lightbox-next {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            border: none;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: var(--transition-normal);
+        }
+
+        .lightbox-close:hover, .lightbox-prev:hover, .lightbox-next:hover {
+            background: var(--accent-gold);
+            color: #0a0a0b;
+        }
+
+        .lightbox-close { top: 20px; right: 25px; }
+        .lightbox-prev { left: 25px; top: 50%; transform: translateY(-50%); }
+        .lightbox-next { right: 25px; top: 50%; transform: translateY(-50%); }
+
+        /* ==========================================================================
+           7. WHY CHOOSE US
+           ========================================================================== */
+        .why-us {
+            background: var(--bg-secondary);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 40px 24px;
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            transition: var(--transition-normal);
+        }
+
+        .feature-card:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon-box {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 24px auto;
+            border-radius: 50%;
+            background: var(--accent-gold-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+        }
+
+        .feature-title {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+        }
+
+        .feature-desc {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+        }
+
+        /* ==========================================================================
+           8. PRICING SECTION
+           ========================================================================== */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            align-items: stretch;
+        }
+
+        .pricing-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 40px 32px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: var(--transition-normal);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--accent-gold);
+            background: linear-gradient(180deg, #1d1b17 0%, var(--bg-card) 100%);
+            transform: scale(1.03);
+        }
+
+        .pricing-card:hover {
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent-gold);
+            color: #0a0a0b;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 4px 16px;
+            border-radius: 20px;
+        }
+
+        .package-name {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .package-price {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .price-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .price-val {
+            font-family: var(--font-heading);
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin-top: 5px;
+        }
+
+        .package-features {
+            list-style: none;
+            margin-bottom: 36px;
+            flex-grow: 1;
+        }
+
+        .package-features li {
+            margin-bottom: 14px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .package-features li i {
+            color: var(--accent-gold);
+            font-size: 0.85rem;
+        }
+
+        .pricing-note {
+            text-align: center;
+            margin-top: 40px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        /* ==========================================================================
+           9. PROCESS SECTION
+           ========================================================================== */
+        .process {
+            background: var(--bg-secondary);
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 28px;
+        }
+
+        .process-step {
+            position: relative;
+            background: var(--bg-card);
+            padding: 36px 24px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .step-num {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            opacity: 0.8;
+            margin-bottom: 15px;
+        }
+
+        .step-title {
+            font-family: var(--font-heading);
+            font-size: 1.35rem;
+            margin-bottom: 10px;
+        }
+
+        .step-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* ==========================================================================
+           10. TESTIMONIAL SECTION
+           ========================================================================== */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 32px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .stars {
+            color: var(--accent-gold);
+            margin-bottom: 18px;
+            font-size: 0.9rem;
+        }
+
+        .quote-text {
+            font-size: 0.98rem;
+            color: var(--text-secondary);
+            font-style: italic;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .client-name {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* ==========================================================================
+           11. FAQ SECTION
+           ========================================================================== */
+        .faq {
+            background: var(--bg-secondary);
+        }
+
+        .faq-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .faq-header {
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: var(--text-primary);
+            transition: var(--transition-normal);
+        }
+
+        .faq-header:hover {
+            color: var(--accent-gold);
+        }
+
+        .faq-icon {
+            font-size: 0.9rem;
+            transition: transform 0.3s ease;
+            color: var(--accent-gold);
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+            padding: 0 24px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .faq-item.active .faq-content {
+            padding: 0 24px 20px 24px;
+            max-height: 250px;
+        }
+
+        /* ==========================================================================
+           12. CTA BANNER SECTION
+           ========================================================================== */
+        .cta-banner {
+            position: relative;
+            padding: 100px 0;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1920&q=80') center/cover fixed;
+            overflow: hidden;
+        }
+
+        .cta-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 11, 0.85);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+        }
+
+        .cta-desc {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            margin-bottom: 35px;
+        }
+
+        .cta-btns {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-whatsapp {
+            background-color: #25d366;
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1eb956;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+        }
+
+        /* ==========================================================================
+           13. CONTACT SECTION
+           ========================================================================== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--accent-gold-light);
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .info-text h4 {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            margin-bottom: 4px;
+        }
+
+        .info-text p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            color: var(--text-primary);
+            transition: var(--transition-normal);
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-gold);
+            background: #151518;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-feedback {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .form-feedback.success {
+            display: block;
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .form-feedback.error {
+            display: block;
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        /* ==========================================================================
+           14. FOOTER & BACK TO TOP
+           ========================================================================== */
+        footer {
+            background: #050506;
+            padding: 80px 0 30px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand p {
+            color: var(--text-secondary);
+            margin-top: 15px;
+            max-width: 320px;
+            font-size: 0.95rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 14px;
+            margin-top: 24px;
+        }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-normal);
+        }
+
+        .social-btn:hover {
+            background: var(--accent-gold);
+            color: #0a0a0b;
+            border-color: var(--accent-gold);
+        }
+
+        .footer-title {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            background: var(--accent-gold);
+            color: #0a0a0b;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 900;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-normal);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--accent-gold-hover);
+            transform: translateY(-4px);
+        }
+
+        /* ==========================================================================
+           15. RESPONSIVE MEDIA QUERIES
+           ========================================================================== */
+        @media (max-width: 992px) {
+            .hero-title { font-size: 3.5rem; }
+            .about-grid { grid-template-columns: 1fr; gap: 40px; }
+            .about-img-wrapper { max-width: 500px; margin: 0 auto; }
+            .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .pricing-card.featured { transform: none; }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger { display: block; }
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 320px;
+                height: 100vh;
+                background: var(--bg-card);
+                flex-direction: column;
+                justify-content: center;
+                gap: 28px;
+                transition: var(--transition-normal);
+                box-shadow: -10px 0 30px rgba(0,0,0,0.8);
+                z-index: 1001;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .hero-title { font-size: 2.7rem; }
+            .hero-desc { font-size: 1.05rem; }
+            .section-title { font-size: 2.2rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .about-experience-badge { right: 0; bottom: -15px; padding: 16px 20px; }
+            .badge-num { font-size: 2.2rem; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title { font-size: 2.2rem; }
+            .btn { width: 100%; }
+            .hero-btns { width: 100%; }
+            .stats-grid { grid-template-columns: 1fr; text-align: center; }
+            .portfolio-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="loader-brand">BANG YOSS</div>
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">BANG YOSS<span>.</span></a>
+            
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+                <li><a href="#pricing" class="nav-link">Pricing</a></li>
+                <li><a href="#faq" class="nav-link">FAQ</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+
+            <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content reveal">
+            <div class="hero-tag">
+                <span class="sub-tag">Professional Photography Studio</span>
+            </div>
+            <h1 class="hero-title">CAPTURE YOUR MOMENTS</h1>
+            <p class="hero-desc">"Setiap momen memiliki cerita. Kami membantu mengabadikannya menjadi kenangan yang tidak terlupakan."</p>
+            <div class="hero-btns">
+                <a href="#portfolio" class="btn btn-primary"><i class="fas fa-th-large"></i> Lihat Portfolio</a>
+                <a href="#contact" class="btn btn-outline"><i class="fas fa-envelope"></i> Hubungi Kami</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section-padding" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-img-wrapper reveal">
+                    <img src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=800&q=80" alt="BANG YOSS Photographer" class="about-img" loading="lazy">
+                    <div class="about-experience-badge">
+                        <div class="badge-num">5+</div>
+                        <div class="badge-text">Years Experience</div>
+                    </div>
+                </div>
+
+                <div class="about-content reveal">
+                    <span class="sub-tag">Tentang Kami</span>
+                    <h2 class="section-title" style="text-align: left; margin-bottom: 20px;">Mengabadikan Momen, Menceritakan Cerita</h2>
+                    <p class="about-text">
+                        Kami adalah tim fotografi kreatif yang percaya bahwa fotografi bukan sekadar mengambil gambar, tetapi menangkap emosi, cerita, dan momen yang memiliki arti. 
+                        Berbasis di Karanganyar, Jawa Tengah, kami hadir dengan dedikasi penuh untuk menyajikan visual kelas dunia.
+                    </p>
+
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <h3>500+</h3>
+                            <p>Sessions</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>100+</h3>
+                            <p>Clients</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>50+</h3>
+                            <p>Events</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="section-padding services" id="services">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="sub-tag">Layanan Kami</span>
+                <h2 class="section-title">Layanan Fotografi</h2>
+                <p class="section-desc">Solusi fotografi komprehensif untuk berbagai kebutuhan dokumentasi pribadi maupun komersial.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-heart"></i></div>
+                    <h3 class="service-title">Wedding Photography</h3>
+                    <p class="service-desc">Dokumentasikan setiap momen penting dalam perjalanan pernikahan Anda dengan kehangatan dan keindahan yang abadi.</p>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-ring"></i></div>
+                    <h3 class="service-title">Prewedding</h3>
+                    <p class="service-desc">Konsep foto prewedding yang personal, kreatif, dan disesuaikan dengan cerita unik serta karakter pasangan.</p>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-user-graduate"></i></div>
+                    <h3 class="service-title">Graduation</h3>
+                    <p class="service-desc">Abadikan momen kelulusan dan keberhasilan akademik dengan foto wisuda yang berkesan dan elegan.</p>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-users"></i></div>
+                    <h3 class="service-title">Family Photography</h3>
+                    <p class="service-desc">Potret kebersamaan dan kehangatan keluarga dalam suasana yang alami, ceria, dan penuh cinta.</p>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-calendar-alt"></i></div>
+                    <h3 class="service-title">Event Documentation</h3>
+                    <p class="service-desc">Dokumentasi profesional untuk berbagai acara corporate, seminar, konser, hingga perayaan spesial.</p>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-box-open"></i></div>
+                    <h3 class="service-title">Product Photography</h3>
+                    <p class="service-desc">Foto produk profesional berkualias tinggi untuk meningkatkan daya tarik dan citra bisnis Anda.</p>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-id-badge"></i></div>
+                    <h3 class="service-title">Personal Branding</h3>
+                    <p class="service-desc">Bangun citra profesional dan kredibilitas diri melalui portofolio visual fotografi yang kuat.</p>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-school"></i></div>
+                    <h3 class="service-title">School Photography</h3>
+                    <p class="service-desc">Dokumentasi foto siswa, guru, buku tahunan, serta event pendidikan sekolah secara terstruktur.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO SECTION -->
+    <section class="section-padding" id="portfolio">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="sub-tag">Galeri Karya</span>
+                <h2 class="section-title">Our Portfolio</h2>
+                <p class="section-desc">Kumpulan momen berharga yang telah kami abadikan melalui lensa kamera kami.</p>
+            </div>
+
+            <div class="portfolio-filter reveal">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="wedding">Wedding</button>
+                <button class="filter-btn" data-filter="portrait">Portrait</button>
+                <button class="filter-btn" data-filter="event">Event</button>
+                <button class="filter-btn" data-filter="family">Family</button>
+                <button class="filter-btn" data-filter="product">Product</button>
+            </div>
+
+            <div class="portfolio-grid" id="portfolio-grid">
+                <!-- Item 1 -->
+                <div class="portfolio-item reveal" data-category="wedding" data-src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80" data-title="Elegant Wedding Moment">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="Wedding Photography" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-cat">Wedding</span>
+                        <h4 class="portfolio-title">Sacred Marriage Promise</h4>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="portfolio-item reveal" data-category="wedding" data-src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=80" data-title="Romantic Prewedding Session">
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" alt="Prewedding Photography" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-cat">Wedding</span>
+                        <h4 class="portfolio-title">Outdoor Prewedding</h4>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="portfolio-item reveal" data-category="portrait" data-src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=80" data-title="Studio Personal Branding">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Portrait Photography" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-cat">Portrait</span>
+                        <h4 class="portfolio-title">Executive Personal Branding</h4>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="portfolio-item reveal" data-category="portrait" data-src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1000&q=80" data-title="Male Portrait Concept">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Portrait Photographer" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-cat">Portrait</span>
+                        <h4 class="portfolio-title">Cinematic Profile</h4>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="portfolio-item reveal" data-category="event" data-src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1000&q=80" data-title="Music Concert Documentation">
+                    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=600&q=80" alt="Event Documentation" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-cat">Event</span>
+                        <h4 class="portfolio-title">Live Stage Festival</h4>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="portfolio-item reveal" data-category="event" data-src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1000&q=80" data-title="Corporate Gathering">
+                    <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=600&q=80" alt="Corporate Event" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-cat">Event</span>
+                        <h4 class="portfolio-title">Annual Corporate Night</h4>
+                    </div>
+                </div>
+
+                <!-- Item 7 -->
+                <div class="portfolio-item reveal" data-category="family" data-src="https://images.unsplash.com/photo-1542037104857-ffbb0b9152fb?auto=format&fit=crop&w=1000&q=80" data-title="Outdoor Family Portrait">
+                    <img src="https://images.unsplash.com/photo-1542037104857-ffbb0b9152fb?auto=format&fit=crop&w=600&q=80" alt="Family Photo Session" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-cat">Family</span>
+                        <h4 class="portfolio-title">Warm Family Warmth</h4>
+                    </div>
+                </div>
+
+                <!-- Item 8 -->
+                <div class="portfolio-item reveal" data-category="family" data-src="https://images.unsplash.com/photo-1609234656388-0ff363383899?auto=format&fit=crop&w=1000&q=80" data-title="Maternity & New Life">
+                    <img src="https://images.unsplash.com/photo-1609234656388-0ff363383899?auto=format&fit=crop&w=600&q=80" alt="Maternity Photography" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-cat">Family</span>
+                        <h4 class="portfolio-title">Newborn & Parents</h4>
+                    </div>
+                </div>
+
+                <!-- Item 9 -->
+                <div class="portfolio-item reveal" data-category="product" data-src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=80" data-title="Luxury Watch Commercial">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80" alt="Product Photography" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-cat">Product</span>
+                        <h4 class="portfolio-title">Timepiece Elegance</h4>
+                    </div>
+                </div>
+
+                <!-- Item 10 -->
+                <div class="portfolio-item reveal" data-category="product" data-src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=80" data-title="Headphone Product Shot">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" alt="Audio Product Photo" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-cat">Product</span>
+                        <h4 class="portfolio-title">Premium Audio Gear</h4>
+                    </div>
+                </div>
+
+                <!-- Item 11 -->
+                <div class="portfolio-item reveal" data-category="wedding" data-src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1000&q=80" data-title="Traditional Indonesian Wedding">
+                    <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80" alt="Traditional Wedding" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-cat">Wedding</span>
+                        <h4 class="portfolio-title">Cultural Heritage Wedding</h4>
+                    </div>
+                </div>
+
+                <!-- Item 12 -->
+                <div class="portfolio-item reveal" data-category="portrait" data-src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1000&q=80" data-title="Graduation Joy">
+                    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80" alt="Graduation Portrait" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-cat">Portrait</span>
+                        <h4 class="portfolio-title">Graduation Day Memories</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIGHTBOX MODAL -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightbox-close"><i class="fas fa-times"></i></button>
+        <button class="lightbox-prev" id="lightbox-prev"><i class="fas fa-chevron-left"></i></button>
+        <button class="lightbox-next" id="lightbox-next"><i class="fas fa-chevron-right"></i></button>
+        <div class="lightbox-content">
+            <img src="" alt="Enlarged Portfolio" class="lightbox-img" id="lightbox-img">
+            <div class="lightbox-caption" id="lightbox-caption"></div>
+        </div>
+    </div>
+
+    <!-- WHY CHOOSE US -->
+    <section class="section-padding why-us">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="sub-tag">Keunggulan Kami</span>
+                <h2 class="section-title">Mengapa Memilih Kami?</h2>
+                <p class="section-desc">Alasan mengapa BANG YOSS Photography menjadi pilihan utama untuk momen berharga Anda.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card reveal">
+                    <div class="feature-icon-box"><i class="fas fa-user-check"></i></div>
+                    <h3 class="feature-title">Professional</h3>
+                    <p class="feature-desc">Fotografer berpengalaman dengan standar kerja profesional dan ketepatan waktu dalam setiap sesi.</p>
+                </div>
+
+                <div class="feature-card reveal">
+                    <div class="feature-icon-box"><i class="fas fa-lightbulb"></i></div>
+                    <h3 class="feature-title">Creative</h3>
+                    <p class="feature-desc">Menghasilkan visual yang unik, estetis, dan memiliki karakter emosional yang kuat.</p>
+                </div>
+
+                <div class="feature-card reveal">
+                    <div class="feature-icon-box"><i class="fas fa-camera"></i></div>
+                    <h3 class="feature-title">High Quality</h3>
+                    <p class="feature-desc">Menggunakan peralatan fotografi modern standar industri serta alur kerja pasca-produksi profesional.</p>
+                </div>
+
+                <div class="feature-card reveal">
+                    <div class="feature-icon-box"><div class="fas fa-comments"></div></div>
+                    <h3 class="feature-title">Personal Approach</h3>
+                    <p class="feature-desc">Konsep dan gaya foto disesuaikan secara khusus dengan karakter dan keinginan unik setiap klien.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section class="section-padding" id="pricing">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="sub-tag">Investasi Kenangan</span>
+                <h2 class="section-title">Photography Packages</h2>
+                <p class="section-desc">Pilihan paket fleksibel yang dirancang sesuai kebutuhan dokumentasi Anda.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Basic -->
+                <div class="pricing-card reveal">
+                    <h3 class="package-name">BASIC</h3>
+                    <div class="package-price">
+                        <span class="price-label">Mulai dari</span>
+                        <div class="price-val">Rp750.000</div>
+                    </div>
+                    <ul class="package-features">
+                        <li><i class="fas fa-check"></i> 1 Photographer</li>
+                        <li><i class="fas fa-check"></i> 1 Hour Session</li>
+                        <li><i class="fas fa-check"></i> 30 Edited Photos</li>
+                        <li><i class="fas fa-check"></i> High Resolution Digital Files</li>
+                        <li><i class="fas fa-check"></i> Private Online Gallery</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline" style="width: 100%;">Pilih Paket</a>
+                </div>
+
+                <!-- Professional -->
+                <div class="pricing-card featured reveal">
+                    <span class="popular-badge">MOST POPULAR</span>
+                    <h3 class="package-name">PROFESSIONAL</h3>
+                    <div class="package-price">
+                        <span class="price-label">Mulai dari</span>
+                        <div class="price-val">Rp1.500.000</div>
+                    </div>
+                    <ul class="package-features">
+                        <li><i class="fas fa-check"></i> 1 Photographer</li>
+                        <li><i class="fas fa-check"></i> 2 Hour Session</li>
+                        <li><i class="fas fa-check"></i> 60 Edited Photos</li>
+                        <li><i class="fas fa-check"></i> High Resolution Files</li>
+                        <li><i class="fas fa-check"></i> Private Online Gallery</li>
+                        <li><i class="fas fa-check"></i> Premium Photo Album</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary" style="width: 100%;">Pilih Paket</a>
+                </div>
+
+                <!-- Premium -->
+                <div class="pricing-card reveal">
+                    <h3 class="package-name">PREMIUM</h3>
+                    <div class="package-price">
+                        <span class="price-label">Mulai dari</span>
+                        <div class="price-val">Rp3.000.000</div>
+                    </div>
+                    <ul class="package-features">
+                        <li><i class="fas fa-check"></i> 2 Photographers</li>
+                        <li><i class="fas fa-check"></i> 4 Hour Session</li>
+                        <li><i class="fas fa-check"></i> Unlimited Selected Photos</li>
+                        <li><i class="fas fa-check"></i> Premium Color Grading</li>
+                        <li><i class="fas fa-check"></i> Exclusive Photo Album</li>
+                        <li><i class="fas fa-check"></i> Private Online Gallery</li>
+                        <li><i class="fas fa-check"></i> Priority Service Delivery</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline" style="width: 100%;">Pilih Paket</a>
+                </div>
+            </div>
+
+            <p class="pricing-note reveal">"Harga dapat disesuaikan dengan kebutuhan khusus dan konsep spesifik lokasi Anda."</p>
+        </div>
+    </section>
+
+    <!-- PROCESS SECTION -->
+    <section class="section-padding process">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="sub-tag">Alur Kerja</span>
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-desc">Proses sederhana dan profesional dari awal hingga penyerahan hasil karya.</p>
+            </div>
+
+            <div class="process-grid">
+                <div class="process-step reveal">
+                    <div class="step-num">01</div>
+                    <h3 class="step-title">Consultation</h3>
+                    <p class="step-desc">Diskusikan kebutuhan, konsep visual, lokasi, dan estimasi waktu fotografi bersama tim kami.</p>
+                </div>
+
+                <div class="process-step reveal">
+                    <div class="step-num">02</div>
+                    <h3 class="step-title">Planning</h3>
+                    <p class="step-desc">Tentukan jadwal resmi, pemetaan lokasi, rundown acara, dan kebutuhan teknis pemotretan.</p>
+                </div>
+
+                <div class="process-step reveal">
+                    <div class="step-num">03</div>
+                    <h3 class="step-title">Photoshoot</h3>
+                    <p class="step-desc">Sesi pemotretan dilakukan secara profesional, interaktif, dan memberikan suasana yang nyaman.</p>
+                </div>
+
+                <div class="process-step reveal">
+                    <div class="step-num">04</div>
+                    <h3 class="step-title">Delivery</h3>
+                    <p class="step-desc">Foto diproses melalui retouching presisi dan dikirimkan secara aman melalui private online gallery.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIAL SECTION -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="sub-tag">Ulasan Klien</span>
+                <h2 class="section-title">What Our Clients Say</h2>
+                <p class="section-desc">Pengalaman nyata dari mereka yang telah mempercayakan momen bahagianya pada kami.</p>
+            </div>
+
+            <div class="testimonial-grid">
+                <div class="testimonial-card reveal">
+                    <div>
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="quote-text">"Pelayanannya sangat profesional dan hasil fotonya luar biasa. Momen pernikahan kami berhasil diabadikan dengan sangat indah dan penuh emosi."</p>
+                    </div>
+                    <h4 class="client-name">— Andi & Sinta</h4>
+                </div>
+
+                <div class="testimonial-card reveal">
+                    <div>
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="quote-text">"Hasil foto sangat natural dan sesuai dengan konsep yang kami inginkan. Pengarahan gaya saat pemotretan sangat membantu!"</p>
+                    </div>
+                    <h4 class="client-name">— Rina</h4>
+                </div>
+
+                <div class="testimonial-card reveal">
+                    <div>
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="quote-text">"Timnya ramah, komunikatif, dan hasil dokumentasi event kami sangat bagus. Proses pengiriman foto juga sangat cepat."</p>
+                    </div>
+                    <h4 class="client-name">— Budi</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="section-padding faq" id="faq">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="sub-tag">Pertanyaan Umum</span>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-desc">Jawaban singkat untuk pertanyaan yang paling sering diajukan klien kami.</p>
+            </div>
+
+            <div class="faq-wrapper reveal">
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <span>Bagaimana cara melakukan booking?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-content">
+                        <p>Anda dapat mengisi form kontak di website ini atau mengklik tombol WhatsApp. Setelah berdiskusi mengenai jadwal dan paket, DP (Down Payment) dapat dibayarkan untuk mengunci tanggal pemotretan Anda.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <span>Apakah bisa request lokasi pemotretan?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-content">
+                        <p>Tentu saja! Kami sangat fleksibel dengan pilihan lokasi indoor studio maupun outdoor, baik di area Karanganyar, Solo Raya, maupun luar kota.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <span>Berapa lama proses editing foto?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-content">
+                        <p>Proses editing standar membutuhkan waktu 5-14 hari kerja tergantung pada paket yang dipilih dan jumlah foto yang diedit.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <span>Apakah tersedia fotografer untuk luar kota?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-content">
+                        <p>Ya, kami melayani pemotretan di seluruh wilayah Indonesia. Untuk sesi di luar area Solo Raya/Karanganyar, terdapat akomodasi dan biaya transportasi tambahan.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <span>Apakah bisa request konsep foto khusus?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-content">
+                        <p>Sangat bisa. Kami menyukai proyek kreatif! Tim kami siap berdiskusi moodboard dan memberikan referensi pendukung agar konsep impian Anda terwujud.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <span>Bagaimana sistem pembayarannya?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-content">
+                        <p>Pembayaran dilakukan dengan sistem DP sebesar 30-50% saat booking untuk mengamankan jadwal, dan pelunasan dapat dilakukan pada hari-H atau sebelum penyerahan hasil akhir foto.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <span>Apakah tersedia paket custom?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-content">
+                        <p>Ya, jika paket standar tidak sesuai dengan durasi atau kebutuhan Anda, kami dengan senang hati menyusun penawaran khusus (custom package).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA BANNER SECTION -->
+    <section class="cta-banner">
+        <div class="cta-overlay"></div>
+        <div class="container">
+            <div class="cta-content reveal">
+                <h2 class="cta-title">Let's Create Something Beautiful</h2>
+                <p class="cta-desc">"Siap mengabadikan momen spesial Anda dalam karya fotografi yang bermakna?"</p>
+                <div class="cta-btns">
+                    <a href="#contact" class="btn btn-primary"><i class="fas fa-calendar-check"></i> Booking Sekarang</a>
+                    <a href="https://wa.me/6281234567890?text=Halo%20BANG%20YOSS%20Photography,%20saya%20ingin%20tanya%20layanan%20foto." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                        <i class="fab fa-whatsapp"></i> Chat WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="section-padding" id="contact">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="sub-tag">Mari Terhubung</span>
+                <h2 class="section-title">Hubungi Kami</h2>
+                <p class="section-desc">Sampaikan ide atau jadwal acara Anda. Tim BANG YOSS Photography siap membantu.</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info reveal">
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-camera"></i></div>
+                        <div class="info-text">
+                            <h4>BANG YOSS Photography</h4>
+                            <p>Studio Foto & Dokumentasi Visual Profesional</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="info-text">
+                            <h4>Lokasi Studio</h4>
+                            <p>📍 Karanganyar, Jawa Tengah, Indonesia</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+                        <div class="info-text">
+                            <h4>Telepon / WhatsApp</h4>
+                            <p>📞 +62 812-3456-7890</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="info-text">
+                            <h4>Email Resmi</h4>
+                            <p>✉️ hello@bangyoss-photography.com</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-globe"></i></div>
+                        <div class="info-text">
+                            <h4>Website</h4>
+                            <p>🌐 www.bangyoss-photography.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form reveal">
+                    <form id="contactForm" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nama">Nama Lengkap *</label>
+                                <input type="text" id="nama" class="form-control" placeholder="Nama Anda" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" class="form-control" placeholder="email@domain.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="whatsapp">Nomor WhatsApp *</label>
+                                <input type="tel" id="whatsapp" class="form-control" placeholder="08xxxxxxxxxx" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="jenisFoto">Jenis Fotografi *</label>
+                                <select id="jenisFoto" class="form-control" required>
+                                    <option value="">Pilih Jenis Foto</option>
+                                    <option value="Wedding">Wedding Photography</option>
+                                    <option value="Prewedding">Prewedding</option>
+                                    <option value="Graduation">Graduation / Wisuda</option>
+                                    <option value="Family">Family Session</option>
+                                    <option value="Event">Event Documentation</option>
+                                    <option value="Product">Product Photography</option>
+                                    <option value="Personal Branding">Personal Branding</option>
+                                    <option value="School">School Photography</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tanggal">Rencana Tanggal *</label>
+                            <input type="date" id="tanggal" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pesan">Pesan / Detail Konsep *</label>
+                            <textarea id="pesan" class="form-control" placeholder="Ceritakan konsep foto atau pertanyaan Anda..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-paper-plane"></i> Kirim Pesan
+                        </button>
+
+                        <div id="formFeedback" class="form-feedback"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">BANG YOSS<span>.</span></a>
+                    <p>"Capturing moments. Creating memories."<br>Abadikan setiap cerita berharga Anda dalam kualitas visual visual estetik dan abadi.</p>
+                    <div class="social-links">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Navigasi Utama</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">Tentang Kami</a></li>
+                        <li><a href="#services">Layanan</a></li>
+                        <li><a href="#portfolio">Portofolio</a></li>
+                        <li><a href="#pricing">Paket Harga</a></li>
+                        <li><a href="#contact">Kontak</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Area Layanan</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Karanganyar</a></li>
+                        <li><a href="#">Surakarta / Solo</a></li>
+                        <li><a href="#">Boyolali & Sragen</a></li>
+                        <li><a href="#">Sukoharjo & Wonogiri</a></li>
+                        <li><a href="#">Seluruh Jawa Tengah</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2026 BANG YOSS Photography. All Rights Reserved. Designed with passion for timeless moments.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BACK TO TOP BUTTON -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. PRELOADER
+            const preloader = document.getElementById('preloader');
+            window.addEventListener('load', () => {
+                preloader.classList.add('loaded');
+            });
+            // Fallback timeout for preloader
+            setTimeout(() => {
+                preloader.classList.add('loaded');
+            }, 1200);
+
+            // 2. NAVBAR SCROLL EFFECT & STICKY
+            const navbar = document.getElementById('navbar');
+            const backToTopBtn = document.getElementById('backToTop');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+
+                if (window.scrollY > 400) {
+                    backToTopBtn.classList.add('visible');
+                } else {
+                    backToTopBtn.classList.remove('visible');
+                }
+
+                updateActiveNavLink();
+            });
+
+            // Back to top click
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // 3. MOBILE HAMBURGER MENU
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('nav-menu');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            hamburger.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                const icon = hamburger.querySelector('i');
+                if (navMenu.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('active');
+                    hamburger.querySelector('i').className = 'fas fa-bars';
+                });
+            });
+
+            // Active Link State on Scroll
+            function updateActiveNavLink() {
+                const sections = document.querySelectorAll('section');
+                const scrollPosition = window.scrollY + 200;
+
+                sections.forEach(section => {
+                    const top = section.offsetTop;
+                    const height = section.offsetHeight;
+                    const id = section.getAttribute('id');
+
+                    if (scrollPosition >= top && scrollPosition < top + height) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }
+
+            // 4. PORTFOLIO FILTER SYSTEM
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    portfolioItems.forEach(item => {
+                        const category = item.getAttribute('data-category');
+                        if (filterValue === 'all' || filterValue === category) {
+                            item.style.display = 'block';
+                            setTimeout(() => { item.style.opacity = '1'; item.style.transform = 'scale(1)'; }, 50);
+                        } else {
+                            item.style.opacity = '0';
+                            item.style.transform = 'scale(0.8)';
+                            setTimeout(() => { item.style.display = 'none'; }, 300);
+                        }
+                    });
+                });
+            });
+
+            // 5. LIGHTBOX GALLERY
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            const lightboxClose = document.getElementById('lightbox-close');
+            const lightboxPrev = document.getElementById('lightbox-prev');
+            const lightboxNext = document.getElementById('lightbox-next');
+
+            let currentImageIndex = 0;
+            let visiblePortfolioItems = [];
+
+            function updateVisibleItems() {
+                visiblePortfolioItems = Array.from(portfolioItems).filter(item => item.style.display !== 'none');
+            }
+
+            portfolioItems.forEach((item) => {
+                item.addEventListener('click', () => {
+                    updateVisibleItems();
+                    currentImageIndex = visiblePortfolioItems.indexOf(item);
+                    openLightbox(item);
+                });
+            });
+
+            function openLightbox(item) {
+                const src = item.getAttribute('data-src');
+                const title = item.getAttribute('data-title');
+                lightboxImg.src = src;
+                lightboxCaption.textContent = title;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeLightbox() {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+
+            lightboxClose.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+
+            lightboxNext.addEventListener('click', (e) => {
+                e.stopPropagation();
+                updateVisibleItems();
+                if (visiblePortfolioItems.length === 0) return;
+                currentImageIndex = (currentImageIndex + 1) % visiblePortfolioItems.length;
+                openLightbox(visiblePortfolioItems[currentImageIndex]);
+            });
+
+            lightboxPrev.addEventListener('click', (e) => {
+                e.stopPropagation();
+                updateVisibleItems();
+                if (visiblePortfolioItems.length === 0) return;
+                currentImageIndex = (currentImageIndex - 1 + visiblePortfolioItems.length) % visiblePortfolioItems.length;
+                openLightbox(visiblePortfolioItems[currentImageIndex]);
+            });
+
+            // Keyboard navigation for lightbox
+            document.addEventListener('keydown', (e) => {
+                if (!lightbox.classList.contains('active')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowRight') lightboxNext.click();
+                if (e.key === 'ArrowLeft') lightboxPrev.click();
+            });
+
+            // 6. FAQ ACCORDION
+            const faqItems = document.querySelectorAll('.faq-item');
+
+            faqItems.forEach(item => {
+                const header = item.querySelector('.faq-header');
+                header.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+
+                    // Close all FAQs
+                    faqItems.forEach(faq => faq.classList.remove('active'));
+
+                    // Toggle clicked FAQ
+                    if (!isActive) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+
+            // 7. SCROLL REVEAL ANIMATION (IntersectionObserver)
+            const revealElements = document.querySelectorAll('.reveal');
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.15
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // 8. CONTACT FORM VALIDATION & SUBMISSION
+            const contactForm = document.getElementById('contactForm');
+            const formFeedback = document.getElementById('formFeedback');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const nama = document.getElementById('nama').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const whatsapp = document.getElementById('whatsapp').value.trim();
+                const jenisFoto = document.getElementById('jenisFoto').value;
+                const tanggal = document.getElementById('tanggal').value;
+                const pesan = document.getElementById('pesan').value.trim();
+
+                // Simple email regex
+                const emailRegex = /^[^s@]+@[^s@]+.[^s@]+$/;
+
+                if (!nama || !email || !whatsapp || !jenisFoto || !tanggal || !pesan) {
+                    showFeedback('Mohon isi semua kolom yang wajib diisi.', 'error');
+                    return;
+                }
+
+                if (!emailRegex.test(email)) {
+                    showFeedback('Format email tidak valid.', 'error');
+                    return;
+                }
+
+                // Success Simulation
+                showFeedback('Terima kasih! Pesan Anda telah terkirim. Tim kami akan segera menghubungi Anda.', 'success');
+                contactForm.reset();
+
+                setTimeout(() => {
+                    formFeedback.style.display = 'none';
+                }, 5000);
+            });
+
+            function showFeedback(msg, type) {
+                formFeedback.textContent = msg;
+                formFeedback.className = `form-feedback ${type}`;
+            }
+        });
+    </script>
+</body>
+</html>
+"""
+
+# Save single file
+single_file_path = os.path.join(project_dir, "index.html")
+with open(single_file_path, "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("Single file index.html created.")
